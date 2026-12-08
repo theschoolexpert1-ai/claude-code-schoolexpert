@@ -11,10 +11,16 @@ class VercelRewriteConfigTests(unittest.TestCase):
         config_path = Path(__file__).resolve().parents[1] / 'vercel.json'
         config = json.loads(config_path.read_text(encoding='utf-8'))
 
-        self.assertEqual(config['rewrites'], [{
-            'source': '/:path*',
-            'destination': '/api/index?__tse_path=/:path*',
-        }])
+        self.assertEqual(config['rewrites'], [
+            {
+                'source': '/',
+                'destination': '/api/index?__tse_path=/',
+            },
+            {
+                'source': '/:path*',
+                'destination': '/api/index?__tse_path=/:path*',
+            },
+        ])
 
 
 class VercelPathMiddlewareTests(unittest.TestCase):

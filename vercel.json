@@ -1,7 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": { "api/index.py": { "maxDuration": 60, "includeFiles": "tse/**" } },
-  "rewrites": [{ "source": "/:path*", "destination": "/api/index?__tse_path=/:path*" }],
+  "rewrites": [
+    { "source": "/", "destination": "/api/index?__tse_path=/" },
+    { "source": "/:path*", "destination": "/api/index?__tse_path=/:path*" }
+  ],
   "crons": [
     { "path": "/cron/outbox", "schedule": "0 3 * * *" },
     { "path": "/cron/housekeeping", "schedule": "30 21 * * *" }
